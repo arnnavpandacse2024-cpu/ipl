@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Online Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏏 IPL 2024 - Online Ticket Booking</h1>
+        </header>
+
+        <div class="booking-form">
+            <!-- Match Details -->
+            <section class="match-details">
+                <h2>Match Information</h2>
+                <div class="stadium-info">
+                    <label>Stadium:</label>
+                    <select id="stadium" onchange="updateTicketInfo()">
+                        <option value="Wankhede Stadium, Mumbai">Wankhede Stadium, Mumbai</option>
+                        <option value="Eden Gardens, Kolkata">Eden Gardens, Kolkata</option>
+                        <option value="M Chinnaswamy Stadium, Bengaluru">M Chinnaswamy Stadium, Bengaluru</option>
+                        <option value="MA Chidambaram Stadium, Chennai">MA Chidambaram Stadium, Chennai</option>
+                        <option value="Narendra Modi Stadium, Ahmedabad">Narendra Modi Stadium, Ahmedabad</option>
+                    </select>
+                </div>
+
+                <div class="ticket-info">
+                    <div class="gallery-row">
+                        <label>Gallery:</label>
+                        <select id="gallery" onchange="updateTicketInfo()">
+                            <option value="Stand A">Stand A - ₹1500</option>
+                            <option value="Stand B">Stand B - ₹2500</option>
+                            <option value="Stand C">Stand C - ₹3500</option>
+                            <option value="Premium Box">Premium Box - ₹5000</option>
+                            <option value="VIP Lounge">VIP Lounge - ₹10000</option>
+                        </select>
+                    </div>
+                    <div class="price-display">
+                        <strong>Ticket Price: <span id="ticketPrice">₹1500</span></strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Details -->
+            <section class="customer-details">
+                <h2>Customer Details</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Tickets:</label>
+                        <select id="numTickets" onchange="calculateTotal()">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="total-amount">
+                        <strong>Total Amount: <span id="totalAmount">₹1500</span></strong>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Booking Summary -->
+            <section class="summary">
+                <h2>Booking Summary</h2>
+                <div id="summaryContent">
+                    <p>Please fill all details to see summary</p>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" onclick="resetForm()" class="btn-reset">Reset</button>
+                <button type="button" onclick="bookTicket()" class="btn-book">Book Now</button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>🎉 Booking Confirmed!</h2>
+                <div id="bookingDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
